@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:유;지원;;공인노무사;
+FN;CHARSET=UTF-8:유지원 공인노무사
+ORG;CHARSET=UTF-8:노무법인 청인
+TITLE;CHARSET=UTF-8:공인노무사
+TEL;TYPE=CELL:010-2691-7519
+EMAIL;TYPE=WORK:yu@cheong.in
+ADR;TYPE=WORK;CHARSET=UTF-8:;2층;석정로 198;미추홀구;인천광역시;;대한민국
+URL:https://yujiwon-nomusa.github.io/
+END:VCARD

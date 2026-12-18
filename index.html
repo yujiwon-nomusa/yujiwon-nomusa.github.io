@@ -819,8 +819,8 @@ r.innerHTML=`<small>예상 퇴직금(세전)</small><span class="big">${won(sev)
 
 // 일하는 방식: 눌러서 / 넘겨서 보기
 const board=$('#board');let curStep=0;
-function setStep(s){curStep=Math.max(0,Math.min(2,s));$('#steps .step').forEach((li,i)=>li.classList.toggle('on',i===curStep));$('.bprog button').forEach((b,i)=>{b.classList.toggle('on',i===curStep);b.setAttribute('aria-selected',i===curStep)});$('.bpanel').forEach((p,i)=>p.classList.toggle('on',i===curStep));$('#bprev').disabled=curStep===0;$('#bnext').disabled=curStep===2}
-$('#steps button,.bprog button').forEach(b=>b.addEventListener('click',()=>setStep(+b.dataset.s)));
+function setStep(s){curStep=Math.max(0,Math.min(2,s));$$('#steps .step').forEach((li,i)=>li.classList.toggle('on',i===curStep));$$('.bprog button').forEach((b,i)=>{b.classList.toggle('on',i===curStep);b.setAttribute('aria-selected',i===curStep)});$$('.bpanel').forEach((p,i)=>p.classList.toggle('on',i===curStep));$('#bprev').disabled=curStep===0;$('#bnext').disabled=curStep===2}
+$$('#steps button,.bprog button').forEach(b=>b.addEventListener('click',()=>setStep(+b.dataset.s)));
 $('#bprev').addEventListener('click',()=>setStep(curStep-1));$('#bnext').addEventListener('click',()=>setStep(curStep+1));
 let tx=null,ty=0;board.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 board.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)setStep(curStep+(dx<0?1:-1))});

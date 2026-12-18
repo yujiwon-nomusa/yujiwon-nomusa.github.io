@@ -614,7 +614,7 @@ html{scroll-padding-top:72px}
   <div class="g12">
     <div class="contact-intro">
       <h2 class="h2">어떤 일이<br>있으셨나요?</h2>
-      <p class="lede">몇 가지만 골라 주시면 연락이 빨라집니다. 자세한 사정은 상담에서 천천히 여쭙겠습니다. 낮에 통화가 어려우시면 편한 시간을 남겨 주세요.</p>
+      <p class="lede">이름과 연락처만 남겨 주시면 확인 후 연락드립니다. 자세한 사정은 상담에서 천천히 여쭙겠습니다.</p>
       <div class="direct">
         <div><small>상담전화</small><a href="tel:010-2691-7519">010-2691-7519</a></div>
         <div><small>이메일</small><a href="mailto:yu@cheong.in">yu@cheong.in</a></div>
@@ -625,18 +625,15 @@ html{scroll-padding-top:72px}
     <div class="brief-wrap">
       <form name="consult" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="role"><input name="field"><input name="due"><input name="method"><input name="name"><input name="phone"><input name="time"><textarea name="memo"></textarea></form>
       <form class="brief" id="brief" novalidate>
-        <fieldset><legend>어느 쪽이신가요?</legend><div class="opts" data-n="신청인"></div></fieldset>
-        <fieldset><legend>어떤 일인가요?</legend><div class="opts" data-n="분야"></div></fieldset>
-        <fieldset><legend>정해진 기한이나 출석일이 있나요?</legend><div class="opts" data-n="기한"></div></fieldset>
-        <fieldset><legend>어떻게 상담받고 싶으세요?</legend><div class="opts" data-n="방식"></div></fieldset>
-        <div class="summary" id="sumbox"><i class="kf"></i><div><b>선택한 내용</b><span id="sum"></span></div></div>
         <div class="fields">
           <div class="fld"><label for="f1">이름</label><input id="f1" autocomplete="name"></div>
           <div class="fld"><label for="f2">연락처</label><input id="f2" type="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
-          <div class="fld full"><label for="f3">연락받기 편한 시간 <small>(선택)</small></label><input id="f3" placeholder="예: 평일 오후 6시 이후"></div>
-          <div class="fld full"><label for="f4">한 줄 메모 <small>(선택)</small></label><textarea id="f4" placeholder="예: 지난주에 문자로 해고 통보를 받았어요"></textarea><p class="hint">주민등록번호, 계좌번호, 자세한 경위는 적지 않으셔도 됩니다. 상담에서 필요한 만큼만 여쭙니다.</p></div>
         </div>
-        <label class="agree"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다.<small>수집 항목: 이름, 연락처, 선택한 상담 정보와 메모 · 목적: 상담 회신 · 보유 기간: 상담 종료 후 1년(요청하면 바로 파기) · <a href="privacy.html" target="_blank">자세히 보기</a></small></span></label>
+        <fieldset><legend>상담 방식</legend><div class="opts" data-n="방식"></div></fieldset>
+        <div class="fields">
+          <div class="fld full"><label for="f4">어떤 일인지 짧게 <small>(선택)</small></label><textarea id="f4" placeholder="예: 지난주에 문자로 해고 통보를 받았어요"></textarea><p class="hint">주민등록번호, 계좌번호, 자세한 경위는 적지 않으셔도 됩니다. 상담에서 필요한 만큼만 여쭙니다.</p></div>
+        </div>
+        <label class="agree"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다.<small>수집 항목: 이름, 연락처, 상담 방식, 메모 · 목적: 상담 회신 · 보유 기간: 상담 종료 후 1년(요청하면 바로 파기) · <a href="privacy.html" target="_blank">자세히 보기</a></small></span></label>
         <p class="err" id="err" role="alert"></p>
         <div><button class="btn btn-ink" type="submit" id="sendbtn">상담 신청하기</button></div>
       </form>
@@ -819,26 +816,24 @@ $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6*.06)+'s';io.observe(el)
 requestAnimationFrame(()=>document.body.classList.add('ready'));
 
 // 상담 신청
-const O={'신청인':['일하는 분','사업주','가족 · 지인 대신'],'분야':[...F.map(w=>w.t),'기타 · 잘 모르겠음'],'기한':['아직 없음','기한 · 출석일 있음','잘 모르겠음'],'방식':['전화','방문','이메일']};
+const O={'방식':['전화','방문','이메일']};let picked='';
 $$('.opts').forEach(g=>{const n=g.dataset.n;g.innerHTML=O[n].map((o,i)=>`<label><input type="radio" name="${esc(n)}" value="${esc(o)}"${i===0?' checked':''}><span>${esc(o)}</span></label>`).join('')});
 const form=$('#brief');const val=n=>(form.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
-const sum=()=>{const u=val('기한')==='기한 · 출석일 있음';$('#sum').textContent=`${val('신청인')} · ${val('분야')} · ${val('기한')} · ${val('방식')} 상담`+(u?'. 기한이 있는 일은 먼저 연락드립니다.':'');$('#sumbox').classList.toggle('urgent',u)};
-form.addEventListener('change',sum);sum();
-function pick(w){const i=form.querySelector(`input[name="분야"][value="${w.t}"]`);if(i)i.checked=true;const who=form.querySelector(`input[name="신청인"][value="${w.f==='employer'?'사업주':'일하는 분'}"]`);if(who)who.checked=true;sum();$('#contact').scrollIntoView({behavior:'smooth'})}
+function pick(w){picked=w.t;const m=$('#f4');if(!m.value.trim())m.value=w.t+' 상담을 받고 싶어요.';$('#contact').scrollIntoView({behavior:'smooth'})}
 const showErr=t=>{const e=$('#err');e.textContent=t;e.style.display=t?'block':'none'};
 form.addEventListener('submit',async e=>{e.preventDefault();const g=id=>$('#'+id).value.trim();
 if(!g('f1')){showErr('이름을 적어 주세요.');$('#f1').focus();return}
 if(g('f2').replace(/[^\d]/g,'').length<9){showErr('연락처를 확인해 주세요.');$('#f2').focus();return}
 if(!$('#agree').checked){showErr('개인정보 수집·이용에 동의해 주세요.');$('#agree').focus();return}
 showErr('');
-const txt=`[상담 신청] 공인노무사 유지원님께\n신청인: ${val('신청인')}\n분야: ${val('분야')}\n기한: ${val('기한')}\n상담 방식: ${val('방식')}\n이름: ${g('f1')}\n연락처: ${g('f2')}`+(g('f3')?`\n편한 시간: ${g('f3')}`:'')+(g('f4')?`\n메모: ${g('f4')}`:'');
+const txt=`[상담 신청] 공인노무사 유지원님께\n이름: ${g('f1')}\n연락처: ${g('f2')}\n상담 방식: ${val('방식')}`+(g('f4')?`\n내용: ${g('f4')}`:'');
 $('#out').textContent=txt;
 $('#sms').href=`sms:${TEL.replace(/-/g,'')}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(txt)}`;
-$('#mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('[상담 신청] '+val('분야')+' - '+g('f1'))}&body=${encodeURIComponent(txt)}`;
+$('#mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('[상담 신청] '+g('f1'))}&body=${encodeURIComponent(txt)}`;
 if(FORM_ENDPOINT||USE_NETLIFY_FORMS){const bt=$('#sendbtn');bt.disabled=true;bt.textContent='보내는 중…';
-const data={role:val('신청인'),field:val('분야'),due:val('기한'),method:val('방식'),name:g('f1'),phone:g('f2'),time:g('f3'),memo:g('f4')};
-try{const res=FORM_ENDPOINT?await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'[상담 신청] '+val('분야')})}):await fetch(NETLIFY_FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'consult',...data}).toString()});
-if(!res.ok&&res.type!=='opaque')throw 0;$('#doneh').textContent='접수됐습니다.';$('#donep').textContent=val('기한').includes('있음')?'기한이 있는 일이라 먼저 확인해 연락드리겠습니다.':'확인 후 남겨 주신 연락처로 연락드리겠습니다.';$('#sendrow').style.display='none';$('#donehint').textContent='급한 일은 '+TEL+'로 전화 주세요.'}
+const data={field:picked,method:val('방식'),name:g('f1'),phone:g('f2'),memo:g('f4')};
+try{const res=FORM_ENDPOINT?await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'[상담 신청] '+g('f1')})}):await fetch(NETLIFY_FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'consult',...data}).toString()});
+if(!res.ok&&res.type!=='opaque')throw 0;$('#doneh').textContent='접수됐습니다.';$('#donep').textContent='확인 후 남겨 주신 연락처로 연락드리겠습니다.';$('#sendrow').style.display='none';$('#donehint').textContent='급한 일은 '+TEL+'로 전화 주세요.'}
 catch(err){$('#doneh').textContent='자동 접수가 안 됐습니다.';$('#donep').textContent='아래 버튼으로 문자나 이메일을 보내 주세요.'}
 bt.disabled=false;bt.textContent='상담 신청하기'}
 form.style.display='none';$('#done').style.display='block';$('#done').scrollIntoView({behavior:'smooth',block:'center'})});

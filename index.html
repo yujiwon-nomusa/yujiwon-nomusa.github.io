@@ -365,6 +365,18 @@ dialog[open]{animation:pop .8s var(--spring)}
 /* contact */
 .contact-intro{grid-column:1/6}
 .contact-intro .h2{margin-bottom:16px}
+.go-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.go-card{position:relative;display:grid;gap:6px;padding:24px 24px 56px;border-radius:16px;background:var(--card);border:1px solid var(--rule);transition:border-color .3s,transform .5s var(--spring),box-shadow .4s}
+.go-card:first-child{background:var(--navy);border-color:var(--navy);color:#fff}
+.go-card small{font-size:12.5px;font-weight:700;color:var(--acc-d)}
+.go-card:first-child small{color:var(--acc)}
+.go-card b{font-size:22px;letter-spacing:-.03em}
+.go-card span{font-size:14.5px;color:var(--ink-3);line-height:1.55}
+.go-card:first-child span{color:#C9D3DE}
+.go-card i{position:absolute;left:24px;bottom:20px;font-style:normal;font-size:18px;transition:transform .4s var(--spring)}
+.go-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -30px #0F274260}
+.go-card:hover i{transform:translateX(6px)}
+@media(max-width:640px){.go-cards{grid-template-columns:1fr}}
 .direct{margin-top:36px;border-top:1px solid var(--rule)}
 .direct div{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;gap:2px}
 .direct small{color:var(--ink-3);font-size:13px}
@@ -494,10 +506,10 @@ html{scroll-padding-top:72px}
   <a class="brand" href="#top" aria-label="공인노무사 유지원 처음으로"><span class="mark">靑</span><span>유지원 노무사<small>노무법인 청인 · 인천</small></span></a>
   <nav class="nav" aria-label="주요 메뉴"><a href="#fields" data-nav>상담 분야</a><a href="#process" data-nav>진행 과정</a><a href="#calc" data-nav>계산기</a><a href="#about" data-nav>소개</a><a href="#faq" data-nav>자주 묻는 질문</a></nav>
   <div class="head-tc"><span class="jo" id="hjo"></span><b id="hname">공인노무사 유지원</b></div>
-  <a class="btn btn-ink head-cta" href="#contact">상담 신청</a>
+  <a class="btn btn-ink head-cta" href="consult.html">상담 신청</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="메뉴 열기"><i></i><i></i></button>
 </div>
-<nav class="mnav" id="mnav" aria-label="바로가기"><a href="#fields" data-nav><span>01</span>상담 분야</a><a href="#services" data-nav><span>02</span>함께하는 일</a><a href="#process" data-nav><span>03</span>진행 과정</a><a href="#calc" data-nav><span>04</span>미리 계산해 보기</a><a href="#method" data-nav><span>05</span>일하는 방식</a><a href="#about" data-nav><span>06</span>소개</a><a href="#faq" data-nav><span>07</span>자주 묻는 질문</a><a href="#contact" data-nav><span>08</span>상담 신청</a></nav>
+<nav class="mnav" id="mnav" aria-label="바로가기"><a href="#fields" data-nav><span>01</span>상담 분야</a><a href="#services" data-nav><span>02</span>함께하는 일</a><a href="#process" data-nav><span>03</span>진행 과정</a><a href="#calc" data-nav><span>04</span>미리 계산해 보기</a><a href="#method" data-nav><span>05</span>일하는 방식</a><a href="#about" data-nav><span>06</span>소개</a><a href="#faq" data-nav><span>07</span>자주 묻는 질문</a><a href="consult.html" data-nav><span>08</span>상담 신청</a></nav>
 </header>
 
 <main>
@@ -510,7 +522,7 @@ html{scroll-padding-top:72px}
     </div>
     <div class="hero-copy">
       <p>갑작스러운 해고, 받지 못한 임금, 직원과의 갈등. 어떤 권리가 있는지와 함께 <strong>지금 무엇부터 해야 하는지</strong>를 쉬운 말로 설명해 드립니다. 일하는 사람도, 사업주도 상담할 수 있습니다.</p>
-      <div class="cta-row"><a class="btn btn-ink" href="#contact">상담 신청</a><a class="btn btn-line" href="tel:010-2691-7519">010-2691-7519</a></div>
+      <div class="cta-row"><a class="btn btn-ink" href="consult.html">상담 신청</a><a class="btn btn-line" href="tel:010-2691-7519">010-2691-7519</a></div>
       <ul class="trust"><li><b>노동위원회·노동청 앞</b>인천 미추홀구 석정로 198</li><li><b>일하는 분 · 사업주</b>양쪽 모두 상담합니다</li><li><b>전화 · 방문 · 이메일</b>편한 방식으로</li></ul>
     </div>
   </div></div>
@@ -640,36 +652,18 @@ html{scroll-padding-top:72px}
   <div class="g12">
     <div class="contact-intro">
       <h2 class="h2">어떤 일이<br>있으셨나요?</h2>
-      <p class="lede">아래 내용을 남겨 주시면 확인 후 연락드립니다. 자세한 사정은 상담에서 천천히 여쭙겠습니다.</p>
+      <p class="lede">전화나 방문 상담을 원하시면 상담 신청, 먼저 글로 물어보고 싶으시면 온라인 상담을 이용해 주세요.</p>
+    </div>
+    <div class="brief-wrap">
+      <div class="go-cards">
+        <a class="go-card" href="consult.html"><small>전화 · 방문</small><b>상담 신청</b><span>연락처와 상담 분야를 남기시면 확인 후 연락드립니다.</span><i aria-hidden="true">→</i></a>
+        <a class="go-card" href="consult.html?type=online"><small>글로 묻기</small><b>온라인 상담</b><span>사정을 글로 남기시면 확인 후 답변드립니다.</span><i aria-hidden="true">→</i></a>
+      </div>
       <div class="direct">
         <div><small>상담전화</small><a href="tel:010-2691-7519">010-2691-7519</a></div>
         <div><small>이메일</small><a href="mailto:yu@cheong.in">yu@cheong.in</a></div>
-        <div><small>주소</small><a href="https://m.place.naver.com/place/1219606322/location">인천광역시 미추홀구 석정로 198, 2층</a><small>제물포역 2번 출구에서 걸어서 2분 · 노동위원회·노동청 앞</small><span class="maps"><a href="https://map.naver.com/p/search/%EB%85%B8%EB%AC%B4%EB%B2%95%EC%9D%B8%20%EC%B2%AD%EC%9D%B8">네이버 지도</a><a href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%20%EC%84%9D%EC%A0%95%EB%A1%9C%20198">카카오맵</a></span></div>
-        <div><small>블로그</small><a href="https://m.blog.naver.com/jiwon_cpla">blog.naver.com/jiwon_cpla</a></div>
+        <div><small>주소</small><a href="https://m.place.naver.com/place/1219606322/location">인천광역시 미추홀구 석정로 198, 2층</a><small>제물포역 2번 출구에서 걸어서 2분 · 노동위원회·노동청 앞</small></div>
       </div>
-    </div>
-    <div class="brief-wrap">
-      <form name="consult" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="role"><input name="field"><input name="due"><input name="method"><input name="name"><input name="phone"><input name="time"><textarea name="memo"></textarea></form>
-      <form class="brief" id="brief" novalidate>
-        <div class="fields">
-          <div class="fld"><label for="f1">이름</label><input id="f1" autocomplete="name"></div>
-          <div class="fld"><label for="f2">연락처</label><input id="f2" type="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
-        </div>
-        <fieldset><legend>신청하시는 분</legend><div class="opts" data-n="신청인"></div></fieldset>
-        <div class="fields">
-          <div class="fld full"><label for="f5">상담 분야</label><select id="f5"></select></div>
-        </div>
-        <fieldset><legend>상담 방식</legend><div class="opts" data-n="방식"></div></fieldset>
-        <label class="agree urgent-chk"><input type="checkbox" id="f6"><span>정해진 기한이나 출석일이 있어요<small>예: 노동위원회 출석, 구제신청 마감. 기한이 있는 일은 먼저 연락드립니다.</small></span></label>
-        <div class="fields">
-          <div class="fld full"><label for="f3">연락받기 편한 시간 <small>(선택)</small></label><input id="f3" placeholder="예: 평일 오후 6시 이후"></div>
-          <div class="fld full"><label for="f4">어떤 일인지 짧게 <small>(선택)</small></label><textarea id="f4" placeholder="예: 지난주에 문자로 해고 통보를 받았어요"></textarea><p class="hint">주민등록번호, 계좌번호, 자세한 경위는 적지 않으셔도 됩니다. 상담에서 필요한 만큼만 여쭙니다.</p></div>
-        </div>
-        <label class="agree"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다.<small>수집 항목: 이름, 연락처, 상담 분야·방식, 기한 여부, 연락 시간, 메모 · 목적: 상담 회신 · 보유 기간: 상담 종료 후 1년(요청하면 바로 파기) · <a href="privacy.html" target="_blank">자세히 보기</a></small></span></label>
-        <p class="err" id="err" role="alert"></p>
-        <div><button class="btn btn-ink" type="submit" id="sendbtn">상담 신청하기</button></div>
-      </form>
-      <div class="done" id="done" role="status"><b id="doneh">정리됐습니다.</b> <span id="donep">아래 버튼으로 문자나 이메일을 보내 주시면 확인 후 연락드립니다.</span><pre id="out"></pre><div class="cta-row" id="sendrow"><a class="btn btn-ink" id="sms" href="#">문자로 보내기</a><a class="btn btn-line" id="mail" href="#">이메일로 보내기</a><button class="btn btn-line" id="copy" type="button">복사</button><button class="btn btn-line" id="again" type="button">다시 작성</button></div><p class="hint" id="donehint">이 페이지는 입력한 내용을 따로 저장하지 않습니다.</p></div>
     </div>
   </div>
 </div></section>
@@ -685,7 +679,7 @@ html{scroll-padding-top:72px}
   <div class="foot-bot"><span>© 노무법인 청인 공인노무사 유지원. 이 페이지의 안내는 일반적인 정보이며 개별 사건의 법률 판단을 대신하지 않습니다.</span><span class="rt"><a href="privacy.html" style="font-weight:700;color:inherit;margin-right:14px">개인정보처리방침</a><i class="kf"></i>2026년 12월 기준</span></div>
 </div></footer>
 
-<div class="mbar"><a class="btn btn-line" href="tel:010-2691-7519">전화하기</a><a class="btn btn-ink" href="#contact">상담 신청</a></div>
+<div class="mbar"><a class="btn btn-line" href="tel:010-2691-7519">전화하기</a><a class="btn btn-ink" href="consult.html">상담 신청</a></div>
 <button class="toTop" id="toTop" aria-label="맨 위로">↑</button>
 <dialog id="dlg" aria-labelledby="mt"><button class="x" id="x" aria-label="닫기">×</button><div id="mb"></div></dialog>
 
@@ -846,33 +840,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6*.06)+'s';io.observe(el)});
 requestAnimationFrame(()=>document.body.classList.add('ready'));
 
-// 상담 신청
-const O={'신청인':['일하는 분','사업주','가족 · 지인 대신'],'방식':['전화','방문','이메일']};
-$('#f5').innerHTML=['선택해 주세요',...F.map(w=>w.t),'기타 · 잘 모르겠음'].map((t,i)=>`<option value="${i?esc(t):''}">${esc(t)}</option>`).join('');
-$$('.opts').forEach(g=>{const n=g.dataset.n;g.innerHTML=O[n].map((o,i)=>`<label><input type="radio" name="${esc(n)}" value="${esc(o)}"${i===0?' checked':''}><span>${esc(o)}</span></label>`).join('')});
-const form=$('#brief');const val=n=>(form.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
-function pick(w){$('#f5').value=w.t;const who=form.querySelector(`input[name="신청인"][value="${w.f==='employer'?'사업주':'일하는 분'}"]`);if(who)who.checked=true;$('#contact').scrollIntoView({behavior:'smooth'})}
-const showErr=t=>{const e=$('#err');e.textContent=t;e.style.display=t?'block':'none'};
-form.addEventListener('submit',async e=>{e.preventDefault();const g=id=>$('#'+id).value.trim();
-if(!g('f1')){showErr('이름을 적어 주세요.');$('#f1').focus();return}
-if(g('f2').replace(/[^\d]/g,'').length<9){showErr('연락처를 확인해 주세요.');$('#f2').focus();return}
-if(!$('#f5').value){showErr('상담 분야를 골라 주세요. 잘 모르시면 \'기타 · 잘 모르겠음\'을 골라 주세요.');$('#f5').focus();return}
-if(!$('#agree').checked){showErr('개인정보 수집·이용에 동의해 주세요.');$('#agree').focus();return}
-showErr('');
-const urg=$('#f6').checked;
-const txt=`[상담 신청] 공인노무사 유지원님께\n이름: ${g('f1')}\n연락처: ${g('f2')}\n신청인: ${val('신청인')}\n분야: ${$('#f5').value}\n상담 방식: ${val('방식')}\n기한·출석일: ${urg?'있음':'없음'}`+(g('f3')?`\n편한 시간: ${g('f3')}`:'')+(g('f4')?`\n내용: ${g('f4')}`:'');
-$('#out').textContent=txt;
-$('#sms').href=`sms:${TEL.replace(/-/g,'')}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(txt)}`;
-$('#mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('[상담 신청] '+$('#f5').value+' - '+g('f1'))}&body=${encodeURIComponent(txt)}`;
-if(FORM_ENDPOINT||USE_NETLIFY_FORMS){const bt=$('#sendbtn');bt.disabled=true;bt.textContent='보내는 중…';
-const data={role:val('신청인'),field:$('#f5').value,due:urg?'있음':'없음',method:val('방식'),name:g('f1'),phone:g('f2'),time:g('f3'),memo:g('f4')};
-try{const res=FORM_ENDPOINT?await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:(urg?'[기한 있음] ':'')+'[상담 신청] '+$('#f5').value})}):await fetch(NETLIFY_FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'consult',...data}).toString()});
-if(!res.ok&&res.type!=='opaque')throw 0;$('#doneh').textContent='접수됐습니다.';$('#donep').textContent=urg?'기한이 있는 일이라 먼저 확인해 연락드리겠습니다.':'확인 후 남겨 주신 연락처로 연락드리겠습니다.';$('#sendrow').style.display='none';$('#donehint').textContent='급한 일은 '+TEL+'로 전화 주세요.'}
-catch(err){$('#doneh').textContent='자동 접수가 안 됐습니다.';$('#donep').textContent='아래 버튼으로 문자나 이메일을 보내 주세요.'}
-bt.disabled=false;bt.textContent='상담 신청하기'}
-form.style.display='none';$('#done').style.display='block';$('#done').scrollIntoView({behavior:'smooth',block:'center'})});
-$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#out').textContent);e.target.textContent='복사됨'}catch(err){e.target.textContent='직접 선택해 복사해 주세요'}});
-$('#again').addEventListener('click',()=>{$('#done').style.display='none';form.style.display='grid';$('#copy').textContent='복사';$('#sendrow').style.display='flex';$('#doneh').textContent='정리됐습니다.';$('#donep').textContent='아래 버튼으로 문자나 이메일을 보내 주시면 확인 후 연락드립니다.'});
+// 상담 신청 페이지로 연결
+function pick(w){location.href='consult.html?field='+encodeURIComponent(w.t)+'&who='+encodeURIComponent(w.f==='employer'?'사업주':'일하는 분')}
 
 // ---- 인터랙션 ----
 $$('.h1 .ln').forEach(ln=>{const walk=n=>{[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(wd=>{if(!wd)return;if(/^\s+$/.test(wd)){f.appendChild(document.createTextNode(' '));return}const g=document.createElement('span');g.style.whiteSpace='nowrap';[...wd].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;g.appendChild(s)});f.appendChild(g)});k.replaceWith(f)}else walk(k)})};walk(ln)});

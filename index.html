@@ -148,41 +148,51 @@ img{display:block;max-width:100%}
 .client-list li:hover em{opacity:1;transform:none}
 
 /* method */
-.sig{height:210vh;position:relative}
-.sig-stage{position:sticky;top:66px;height:calc(100vh - 66px);display:flex;align-items:center}
-.sig-grid{width:100%;align-items:center}
+.sig{position:relative}
+.sig-stage{padding:clamp(80px,10vw,130px) 0}
+.sig-grid{width:100%;align-items:start}
 .sig-text{grid-column:1/6}
 .sig-text .h2{margin-bottom:36px}
 .steps{list-style:none;margin:0;padding:0}
-.step{display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-top:1px solid var(--rule);color:var(--ink-3);transition:color .4s}
+.step{border-top:1px solid var(--rule)}
+.step:last-child{border-bottom:1px solid var(--rule)}
+.step button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:44px 1fr;padding:18px 0;cursor:pointer;color:var(--ink-3);transition:color .3s}
+.step button:hover{color:var(--ink-2)}
+.step button:focus-visible{outline:2px solid var(--acc-d);outline-offset:4px;border-radius:4px}
 .step b{font-weight:700;font-size:18px;display:block}
-.step p{margin:4px 0 0;font-size:16px;max-height:0;overflow:hidden;transition:max-height .6s var(--mv)}
-.step.on{color:var(--ink)}
-.step.on p{max-height:90px;color:var(--ink-2)}
+.step p{margin:6px 0 0;font-size:16px;color:var(--ink-3)}
+.step.on button{color:var(--ink)}
+.step.on p{color:var(--ink-2)}
 .step .n{font:700 13px/1 var(--serif);padding-top:6px;color:var(--acc-d)}
 .sig-board-wrap{grid-column:7/13}
-.board-cap{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-3);margin-bottom:12px;gap:12px}
-.board{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:20px;box-shadow:0 24px 50px -40px #0F274250}
-.bprog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;font-weight:700;color:var(--ink-3)}
-.bprog span{padding-top:10px;border-top:2px solid var(--paper-3);transition:color .5s,border-color .5s}
-.bprog span.on{color:var(--ink);border-color:var(--acc-d)}
-.bquote{margin:0;font-size:17px;font-weight:650;letter-spacing:-.02em;color:var(--ink);background:var(--paper-2);border-radius:4px 14px 14px 14px;padding:14px 18px;align-self:flex-start;max-width:90%;transition:opacity .6s}
+.board-cap{font-size:14px;color:var(--ink-3);margin-bottom:12px}
+.board{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(20px,2.4vw,30px);box-shadow:0 24px 50px -40px #0F274250;touch-action:pan-y}
+.bprog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.bprog button{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-3);padding-top:10px;border-top:2px solid var(--paper-3);transition:color .3s,border-color .3s}
+.bprog button.on{color:var(--ink);border-color:var(--acc-d)}
+.bprog button:focus-visible{outline:2px solid var(--acc-d);outline-offset:3px}
+.bpanel{display:none;animation:bin .45s ease}
+.bpanel.on{display:block}
+@keyframes bin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bquote{margin:0 0 18px;font-size:17px;font-weight:650;letter-spacing:-.02em;color:var(--ink);background:var(--paper-2);border-radius:4px 14px 14px 14px;padding:14px 18px;display:inline-block;max-width:90%}
 .bquote small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);font-size:14px;font-weight:600;color:var(--ink-2);transition:opacity .6s ease,background .6s ease,border-color .6s ease,color .6s ease}
-.chip:before{content:"";width:0;height:10px;overflow:hidden;transition:width .4s ease}
-.board.s2 .chip{opacity:.38}
-.board.s2 .chip.k{opacity:1;background:var(--acc-soft);border-color:#B9CDE3;color:var(--ink)}
-.board.s2 .chip.k:before{content:"✓";width:10px;font-size:12px;line-height:10px;color:var(--acc-d);font-weight:800}
-.board.s3 .bquote{opacity:.45}
-.memo{border-radius:12px;background:var(--navy);color:#fff;padding:18px 20px;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
-.board.s3 .memo{opacity:1;transform:none}
+.blabel{font-size:13px;font-weight:700;color:var(--acc-d);margin:0 0 10px}
+.asks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.asks li{padding:12px 14px;border-radius:10px;background:var(--paper);font-size:15px;color:var(--ink-2)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px}
+.checks b{font-size:15px;color:var(--ink)}
+.checks span{font-size:13.5px;color:var(--ink-3);grid-column:1/-1}
+.checks em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc-d);align-self:start;white-space:nowrap}
+.memo{border-radius:12px;background:var(--navy);color:#fff;padding:18px 20px}
 .memo h4{margin:0 0 12px;font-size:13px;color:var(--acc);display:flex;align-items:center;gap:8px;font-weight:700}
 .memo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px}
 .memo dt{color:#ffffff99}
 .memo dd{margin:0;font-weight:600}
 .memo .due{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff22;font-size:13.5px;display:flex;justify-content:space-between;color:var(--acc)}
-@media(prefers-reduced-motion:no-preference){.board .chip{transition-delay:calc(var(--i,0)*40ms)}}
+.bnav{display:flex;justify-content:space-between;margin-top:18px}
+.bnav button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;color:var(--ink-2);font-size:16px}
+.bnav button:disabled{opacity:.3;cursor:default}
 
 /* fields */
 .work-head{align-items:end;margin-bottom:40px}
@@ -379,7 +389,8 @@ legend{font-weight:700;margin-bottom:12px;padding:0}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fld label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
 .fld label small{font-weight:500;color:var(--ink-3)}
-.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.fld input,.fld textarea,.fld select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.fld select{-webkit-appearance:none;appearance:none;padding-right:40px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6B7F' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center}
 .fld input:focus,.fld textarea:focus{border-color:var(--ink);outline:none;background:#fff}
 .fld.full{grid-column:1/-1}
 .fld textarea{min-height:90px;resize:vertical}
@@ -430,7 +441,7 @@ legend{font-weight:700;margin-bottom:12px;padding:0}
 .toTop.on{transform:scale(1)}
 .mbar{display:none}
 
-@media(max-width:980px){.sig{height:auto}.sig-stage{position:static;height:auto;padding:80px 0}.sig-text,.sig-board-wrap{grid-column:1/-1}.sig-board-wrap{margin-top:36px}.step p{max-height:90px}
+@media(max-width:980px){.sig-stage{padding:80px 0}.sig-text,.sig-board-wrap{grid-column:1/-1}.sig-board-wrap{margin-top:28px}.steps{display:none}
 .work-head .h2,.filters,.svc-head .h2,.svc-head .lede,.proc-head .h2,.proc-head p,.anatomy,.studio-text,.contact-intro,.brief-wrap,.clients-label,.client-list,.faq-intro,.faq{grid-column:1/-1}
 .filters{justify-self:start;margin-top:20px;margin-bottom:0}.svc-head .lede,.proc-head p{margin-top:16px}.studio-text,.brief-wrap,.client-list,.faq{margin-top:32px}
 .anatomy{max-width:480px}
@@ -563,18 +574,33 @@ html{scroll-padding-top:72px}
     <div class="sec-top" data-jo="05" data-name="일하는 방식"><i class="kf"></i><span class="tc">05</span><span class="name">일하는 방식</span></div>
     <h2 class="h2">막막한 상황을,<br>할 수 있는 일로.</h2>
     <ol class="steps" id="steps">
-      <li class="step on"><span class="n">01</span><div><b>충분히 듣습니다</b><p>무슨 일이 있었는지, 무엇이 가장 걱정인지부터 끝까지 듣습니다.</p></div></li>
-      <li class="step"><span class="n">02</span><div><b>꼼꼼히 확인합니다</b><p>계약서, 급여, 기록을 보며 법이 정한 요건과 기한을 하나씩 확인합니다.</p></div></li>
-      <li class="step"><span class="n">03</span><div><b>쉽게 설명합니다</b><p>어려운 법률 용어 대신, 지금 할 수 있는 일과 순서를 정리해 드립니다.</p></div></li>
+      <li class="step on"><button type="button" data-s="0" aria-controls="bp0"><span class="n">01</span><span><b>충분히 듣습니다</b><p>무슨 일이 있었는지, 무엇이 가장 걱정인지부터 끝까지 듣습니다.</p></span></button></li>
+      <li class="step"><button type="button" data-s="1" aria-controls="bp1"><span class="n">02</span><span><b>꼼꼼히 확인합니다</b><p>계약서, 급여, 기록을 보며 법이 정한 요건과 기한을 하나씩 확인합니다.</p></span></button></li>
+      <li class="step"><button type="button" data-s="2" aria-controls="bp2"><span class="n">03</span><span><b>쉽게 설명합니다</b><p>어려운 법률 용어 대신, 지금 할 수 있는 일과 순서를 정리해 드립니다.</p></span></button></li>
     </ol>
   </div>
   <div class="sig-board-wrap">
-    <div class="board-cap"><span>예시 · 갑자기 해고 통보를 받았다면</span></div>
+    <div class="board-cap">예시 · 갑자기 해고 통보를 받았다면</div>
     <div class="board" id="board">
-      <div class="bprog" aria-hidden="true"><span class="on">01 듣기</span><span>02 확인</span><span>03 설명</span></div>
-      <p class="bquote"><small>상담하러 오신 분</small>“어제 문자로 내일부터 나오지 말라고 했어요.”</p>
-      <div class="chips" id="chips"></div>
-      <div class="memo"><h4><i class="kf"></i>상담 정리</h4><dl><dt>지금 상황</dt><dd>문자로 해고 통보</dd><dt>확인할 것</dt><dd>5인 이상 사업장인지 · 서면 통지 여부</dd><dt>다음 할 일</dt><dd>자료 정리 → 노동위원회 구제신청</dd></dl><div class="due"><span>구제신청 기한</span><b>해고일부터 3개월</b></div></div>
+      <div class="bprog" role="tablist"><button type="button" role="tab" data-s="0" class="on">01 듣기</button><button type="button" role="tab" data-s="1">02 확인</button><button type="button" role="tab" data-s="2">03 설명</button></div>
+      <div class="bpanel on" id="bp0" role="tabpanel">
+        <p class="bquote"><small>상담하러 오신 분</small>“어제 문자로 내일부터 나오지 말라고 했어요.”</p>
+        <p class="blabel">먼저 여쭙는 것</p>
+        <ul class="asks"><li>언제, 누구에게, 어떤 방법으로 들으셨나요?</li><li>회사에 일하는 사람이 몇 명쯤 되나요?</li><li>사직서나 합의서에 서명하신 적이 있나요?</li><li>지금 가장 걱정되는 것은 무엇인가요?</li></ul>
+      </div>
+      <div class="bpanel" id="bp1" role="tabpanel">
+        <p class="blabel">확인하는 것</p>
+        <ul class="checks">
+          <li><b>상시 근로자 5명 이상인지</b><em>구제신청 대상</em><span>5명 미만 사업장은 부당해고 구제신청을 할 수 없어 다른 방법을 찾습니다.</span></li>
+          <li><b>해고 사유와 시기를 서면으로 받았는지</b><em>절차 요건</em><span>문자·말로만 한 해고는 효력이 문제 될 수 있습니다.</span></li>
+          <li><b>해고인지, 권고사직인지</b><em>사직서 여부</em><span>사직서에 서명했다면 다투는 방법이 달라집니다.</span></li>
+          <li><b>해고된 날짜</b><em>기한 계산</em><span>구제신청은 해고일부터 3개월 안에 해야 합니다.</span></li>
+        </ul>
+      </div>
+      <div class="bpanel" id="bp2" role="tabpanel">
+        <div class="memo"><h4><i class="kf"></i>상담 정리</h4><dl><dt>지금 상황</dt><dd>문자로 해고 통보, 사직서 서명 안 함</dd><dt>따져 볼 점</dt><dd>서면 통지 없음 · 해고 사유 불분명</dd><dt>할 수 있는 일</dt><dd>노동위원회 부당해고 구제신청</dd><dt>준비할 것</dt><dd>해고 문자, 근로계약서, 급여명세서</dd></dl><div class="due"><span>구제신청 기한</span><b>해고일부터 3개월</b></div></div>
+      </div>
+      <div class="bnav"><button type="button" id="bprev" aria-label="이전 단계">←</button><button type="button" id="bnext" aria-label="다음 단계">→</button></div>
     </div>
   </div>
 </div></div></section>
@@ -614,7 +640,7 @@ html{scroll-padding-top:72px}
   <div class="g12">
     <div class="contact-intro">
       <h2 class="h2">어떤 일이<br>있으셨나요?</h2>
-      <p class="lede">이름과 연락처만 남겨 주시면 확인 후 연락드립니다. 자세한 사정은 상담에서 천천히 여쭙겠습니다.</p>
+      <p class="lede">아래 내용을 남겨 주시면 확인 후 연락드립니다. 자세한 사정은 상담에서 천천히 여쭙겠습니다.</p>
       <div class="direct">
         <div><small>상담전화</small><a href="tel:010-2691-7519">010-2691-7519</a></div>
         <div><small>이메일</small><a href="mailto:yu@cheong.in">yu@cheong.in</a></div>
@@ -629,11 +655,17 @@ html{scroll-padding-top:72px}
           <div class="fld"><label for="f1">이름</label><input id="f1" autocomplete="name"></div>
           <div class="fld"><label for="f2">연락처</label><input id="f2" type="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
         </div>
-        <fieldset><legend>상담 방식</legend><div class="opts" data-n="방식"></div></fieldset>
+        <fieldset><legend>신청하시는 분</legend><div class="opts" data-n="신청인"></div></fieldset>
         <div class="fields">
+          <div class="fld full"><label for="f5">상담 분야</label><select id="f5"></select></div>
+        </div>
+        <fieldset><legend>상담 방식</legend><div class="opts" data-n="방식"></div></fieldset>
+        <label class="agree urgent-chk"><input type="checkbox" id="f6"><span>정해진 기한이나 출석일이 있어요<small>예: 노동위원회 출석, 구제신청 마감. 기한이 있는 일은 먼저 연락드립니다.</small></span></label>
+        <div class="fields">
+          <div class="fld full"><label for="f3">연락받기 편한 시간 <small>(선택)</small></label><input id="f3" placeholder="예: 평일 오후 6시 이후"></div>
           <div class="fld full"><label for="f4">어떤 일인지 짧게 <small>(선택)</small></label><textarea id="f4" placeholder="예: 지난주에 문자로 해고 통보를 받았어요"></textarea><p class="hint">주민등록번호, 계좌번호, 자세한 경위는 적지 않으셔도 됩니다. 상담에서 필요한 만큼만 여쭙니다.</p></div>
         </div>
-        <label class="agree"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다.<small>수집 항목: 이름, 연락처, 상담 방식, 메모 · 목적: 상담 회신 · 보유 기간: 상담 종료 후 1년(요청하면 바로 파기) · <a href="privacy.html" target="_blank">자세히 보기</a></small></span></label>
+        <label class="agree"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다.<small>수집 항목: 이름, 연락처, 상담 분야·방식, 기한 여부, 연락 시간, 메모 · 목적: 상담 회신 · 보유 기간: 상담 종료 후 1년(요청하면 바로 파기) · <a href="privacy.html" target="_blank">자세히 보기</a></small></span></label>
         <p class="err" id="err" role="alert"></p>
         <div><button class="btn btn-ink" type="submit" id="sendbtn">상담 신청하기</button></div>
       </form>
@@ -785,18 +817,18 @@ r.className='result'+(work<365?' warn':'');
 r.innerHTML=`<small>예상 퇴직금(세전)</small><span class="big">${won(sev)}${work<365?'<span class="dd">1년 미만</span>':''}</span>재직 ${work.toLocaleString()}일 · 1일 평균임금 ${won(avg)}<small style="margin-top:8px">${work<365?'재직 1년 미만이면 퇴직금 대상이 아닐 수 있어요. 평균 주 15시간 이상 일했는지도 함께 확인하세요.':'1일 평균임금 × 30일 × 재직일수 ÷ 365로 계산했습니다. 받은 금액과 차이가 크다면 상담해 보세요.'}</small>`}
 ['#d1','#d2','#d3','#d4','#d5'].forEach(s=>$(s).addEventListener('input',e=>{if(e.target.inputMode==='numeric'){const v=num(e.target);e.target.value=v?v.toLocaleString('ko-KR'):''}calc2()}));calc2();
 
-// 일하는 방식 보드 칩
-const CH=[['해고 문자',1],['근로계약서',1],['급여명세서'],['출퇴근 기록'],['카톡 대화'],['사직서 서명 여부',1],['취업규칙'],['직원 수(4대보험 명부)',1]];
-const board=$('#board');
-$('#chips').innerHTML=CH.map((c,i)=>`<span class="chip${c[1]?' k':''}" style="--i:${i}">${esc(c[0])}</span>`).join('');
-let curStep=-1;
-function setStep(s){if(s===curStep)return;curStep=s;$$('#steps .step').forEach((li,i)=>li.classList.toggle('on',i===s));$$('.bprog span').forEach((sp,i)=>sp.classList.toggle('on',i<=s));board.classList.toggle('s2',s>=1);board.classList.toggle('s3',s===2)}
+// 일하는 방식: 눌러서 / 넘겨서 보기
+const board=$('#board');let curStep=0;
+function setStep(s){curStep=Math.max(0,Math.min(2,s));$('#steps .step').forEach((li,i)=>li.classList.toggle('on',i===curStep));$('.bprog button').forEach((b,i)=>{b.classList.toggle('on',i===curStep);b.setAttribute('aria-selected',i===curStep)});$('.bpanel').forEach((p,i)=>p.classList.toggle('on',i===curStep));$('#bprev').disabled=curStep===0;$('#bnext').disabled=curStep===2}
+$('#steps button,.bprog button').forEach(b=>b.addEventListener('click',()=>setStep(+b.dataset.s)));
+$('#bprev').addEventListener('click',()=>setStep(curStep-1));$('#bnext').addEventListener('click',()=>setStep(curStep+1));
+let tx=null,ty=0;board.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+board.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)setStep(curStep+(dx<0?1:-1))});
 setStep(0);
 
 // 스크롤: 헤더 조문 표시, 진행 바
-const sig=$('#method'),proc=$('#process'),head=$('#head'),reel=$('#reel'),tops=$$('[data-jo]'),navs=$$('[data-nav]');
+const proc=$('#process'),head=$('#head'),reel=$('#reel'),tops=$$('[data-jo]'),navs=$$('[data-nav]');
 function onScroll(){const y=scrollY,vh=innerHeight;head.classList.toggle('scr',y>10);
-if(innerWidth>980){const r=sig.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));setStep(p<.34?0:p<.67?1:2)}
 const pr=proc.getBoundingClientRect();const pp=Math.min(1,Math.max(0,(vh*.8-pr.top)/(pr.height*.7)));$('#pfill').style.setProperty('--pp',(pp*100)+'%');$$('.pstep').forEach((li,i)=>li.classList.toggle('on',pp>=i/6));
 let cur=null;tops.forEach(t=>{if(t.getBoundingClientRect().top<vh*.45)cur=t});
 $('#hjo').textContent=cur?cur.dataset.jo:'';$('#hname').textContent=cur?cur.dataset.name:'공인노무사 유지원';
@@ -808,7 +840,6 @@ const setMenu=o=>{mnav.classList.toggle('open',o);mbtn.setAttribute('aria-expand
 mbtn.addEventListener('click',()=>setMenu(!mnav.classList.contains('open')));
 mnav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-if(innerWidth<=980)setStep(2);
 
 // 등장
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
@@ -816,24 +847,27 @@ $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6*.06)+'s';io.observe(el)
 requestAnimationFrame(()=>document.body.classList.add('ready'));
 
 // 상담 신청
-const O={'방식':['전화','방문','이메일']};let picked='';
+const O={'신청인':['일하는 분','사업주','가족 · 지인 대신'],'방식':['전화','방문','이메일']};
+$('#f5').innerHTML=['선택해 주세요',...F.map(w=>w.t),'기타 · 잘 모르겠음'].map((t,i)=>`<option value="${i?esc(t):''}">${esc(t)}</option>`).join('');
 $$('.opts').forEach(g=>{const n=g.dataset.n;g.innerHTML=O[n].map((o,i)=>`<label><input type="radio" name="${esc(n)}" value="${esc(o)}"${i===0?' checked':''}><span>${esc(o)}</span></label>`).join('')});
 const form=$('#brief');const val=n=>(form.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
-function pick(w){picked=w.t;const m=$('#f4');if(!m.value.trim())m.value=w.t+' 상담을 받고 싶어요.';$('#contact').scrollIntoView({behavior:'smooth'})}
+function pick(w){$('#f5').value=w.t;const who=form.querySelector(`input[name="신청인"][value="${w.f==='employer'?'사업주':'일하는 분'}"]`);if(who)who.checked=true;$('#contact').scrollIntoView({behavior:'smooth'})}
 const showErr=t=>{const e=$('#err');e.textContent=t;e.style.display=t?'block':'none'};
 form.addEventListener('submit',async e=>{e.preventDefault();const g=id=>$('#'+id).value.trim();
 if(!g('f1')){showErr('이름을 적어 주세요.');$('#f1').focus();return}
 if(g('f2').replace(/[^\d]/g,'').length<9){showErr('연락처를 확인해 주세요.');$('#f2').focus();return}
+if(!$('#f5').value){showErr('상담 분야를 골라 주세요. 잘 모르시면 \'기타 · 잘 모르겠음\'을 골라 주세요.');$('#f5').focus();return}
 if(!$('#agree').checked){showErr('개인정보 수집·이용에 동의해 주세요.');$('#agree').focus();return}
 showErr('');
-const txt=`[상담 신청] 공인노무사 유지원님께\n이름: ${g('f1')}\n연락처: ${g('f2')}\n상담 방식: ${val('방식')}`+(g('f4')?`\n내용: ${g('f4')}`:'');
+const urg=$('#f6').checked;
+const txt=`[상담 신청] 공인노무사 유지원님께\n이름: ${g('f1')}\n연락처: ${g('f2')}\n신청인: ${val('신청인')}\n분야: ${$('#f5').value}\n상담 방식: ${val('방식')}\n기한·출석일: ${urg?'있음':'없음'}`+(g('f3')?`\n편한 시간: ${g('f3')}`:'')+(g('f4')?`\n내용: ${g('f4')}`:'');
 $('#out').textContent=txt;
 $('#sms').href=`sms:${TEL.replace(/-/g,'')}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(txt)}`;
-$('#mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('[상담 신청] '+g('f1'))}&body=${encodeURIComponent(txt)}`;
+$('#mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('[상담 신청] '+$('#f5').value+' - '+g('f1'))}&body=${encodeURIComponent(txt)}`;
 if(FORM_ENDPOINT||USE_NETLIFY_FORMS){const bt=$('#sendbtn');bt.disabled=true;bt.textContent='보내는 중…';
-const data={field:picked,method:val('방식'),name:g('f1'),phone:g('f2'),memo:g('f4')};
-try{const res=FORM_ENDPOINT?await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'[상담 신청] '+g('f1')})}):await fetch(NETLIFY_FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'consult',...data}).toString()});
-if(!res.ok&&res.type!=='opaque')throw 0;$('#doneh').textContent='접수됐습니다.';$('#donep').textContent='확인 후 남겨 주신 연락처로 연락드리겠습니다.';$('#sendrow').style.display='none';$('#donehint').textContent='급한 일은 '+TEL+'로 전화 주세요.'}
+const data={role:val('신청인'),field:$('#f5').value,due:urg?'있음':'없음',method:val('방식'),name:g('f1'),phone:g('f2'),time:g('f3'),memo:g('f4')};
+try{const res=FORM_ENDPOINT?await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:(urg?'[기한 있음] ':'')+'[상담 신청] '+$('#f5').value})}):await fetch(NETLIFY_FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'consult',...data}).toString()});
+if(!res.ok&&res.type!=='opaque')throw 0;$('#doneh').textContent='접수됐습니다.';$('#donep').textContent=urg?'기한이 있는 일이라 먼저 확인해 연락드리겠습니다.':'확인 후 남겨 주신 연락처로 연락드리겠습니다.';$('#sendrow').style.display='none';$('#donehint').textContent='급한 일은 '+TEL+'로 전화 주세요.'}
 catch(err){$('#doneh').textContent='자동 접수가 안 됐습니다.';$('#donep').textContent='아래 버튼으로 문자나 이메일을 보내 주세요.'}
 bt.disabled=false;bt.textContent='상담 신청하기'}
 form.style.display='none';$('#done').style.display='block';$('#done').scrollIntoView({behavior:'smooth',block:'center'})});
